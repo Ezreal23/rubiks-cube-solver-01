@@ -97,10 +97,15 @@ function solveCube(cube) {
   }
 
   if (best !== null) {
-    const second = solve(cube, { maxLength: best.length - 1, nodes: IMPROVE_NODES, first: false });
-    spent += second.nodes;
-    const cand = verified(cube, second.moves);
-    if (cand !== null && cand.length < best.length) best = cand;
+    // The improvement search is clamped to what is left of the total budget:
+    // after a first-pass miss the earlier passes may already have spent it.
+    const improveBudget = Math.min(IMPROVE_NODES, TOTAL_NODES - spent);
+    if (improveBudget > 0) {
+      const second = solve(cube, { maxLength: best.length - 1, nodes: improveBudget, first: false });
+      spent += second.nodes;
+      const cand = verified(cube, second.moves);
+      if (cand !== null && cand.length < best.length) best = cand;
+    }
 
     // Spend what is left of the budget on the other two axes, in fixed order.
     let spare = TOTAL_NODES - spent;
