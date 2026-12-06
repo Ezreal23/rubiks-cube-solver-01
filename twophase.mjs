@@ -323,10 +323,11 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
     Math.max(T.sliceURtoDFParity[(N_SLICE2 * urtodf + frtobr) * 2 + parity], T.sliceURFtoDLFParity[(N_SLICE2 * urftodlf + frtobr) * 2 + parity]);
 
   function phase2(depth, togo, urtodf, urftodlf, frtobr, parity, last) {
-    if (++spent > nodes) {
+    if (spent >= nodes) {
       stop = true;
       return false;
     }
+    spent++;
     if (togo === 0) return dist2(urtodf, urftodlf, frtobr, parity) === 0;
     if (dist2(urtodf, urftodlf, frtobr, parity) > togo) return false;
     const next = NEXT2[last];
@@ -368,10 +369,11 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
   }
 
   function phase1(depth, togo, flip, twist, slice, last) {
-    if (++spent > nodes) {
+    if (spent >= nodes) {
       stop = true;
       return;
     }
+    spent++;
     if (togo === 0) {
       if (dist1(flip, twist, slice) === 0 && (depth === 0 || !IN_MOVES2[path[depth - 1]])) startPhase2(depth);
       return;
